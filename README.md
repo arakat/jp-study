@@ -1,12 +1,14 @@
-# 📖 日文單字複習庫（JLPT N3・N2 行動學習中心）
+# 📖 日文單字複習庫（600 核心常用詞・30 天漸進學習中心）
 
 線上直開網址：**https://arakat.github.io/jp-study/**
 
-## 包含內容
-- **完整單字複習庫**（44 詞，含 NanamiNeural 真人發音、例句逐詞點擊解析、助詞用法說明、閃卡、漸進式 SRS、助詞填空專項測驗）：`https://arakat.github.io/jp-study/vocab.html`
-- **每日 20 詞輕量包**（通勤秒開）：`https://arakat.github.io/jp-study/daily/day01.html`
-- **每日 NHK 風格主題精讀短文**（點字跳播、變速跟讀）：`https://arakat.github.io/jp-study/nhk/`
+## 課程結構（共 600 詞・每天 20 詞）
+- **🌱 第 1 階段（Day 01～Day 15・300 詞）**：JLPT N3 核心高頻與日常必備
+- **🚀 第 2 階段（Day 16～Day 26・220 詞）**：JLPT N2 核心必考、複合動詞與新聞社論
+- **💼 第 3 階段（Day 27～Day 30・80 詞）**：商用敬語、職場書信與高階禮貌慣用表達
+- **📰 每日 NHK 風格主題精讀短文**：點任意字跳播、變速跟讀
 
-## 日後更新方式
-1. 在 Google 雲端硬碟 `JLPT日語學習/日文單字複習庫/` 用 `add_word_with_local_llm.py` 新增單字（呼叫本機免費 Qwen4）並自動重建 HTML。
-2. 執行 `python3 publish_jp_site.py --push` 即可一鍵同步更新至 GitHub Pages（本機不留暫存檔）。
+## 特色架構
+- **外掛按需語音**：`vocab.html` 主網頁僅約 500 KB，手機 4G/5G 秒開，點哪個單字才即時載入 `audio/{id}.m4a` 真人發音。
+- **逐詞斷詞＋助詞解析**：點擊例句中任何詞看假名與意思，點有底線的助詞顯示「為什麼這句用這個助詞」。
+- **每日聚焦練習**：選好當天 Day XX 後，閃卡、SRS 與「✨ 助詞填空專項測驗」都能一鍵只練當天 20 詞。

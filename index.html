@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="日文單字庫" />
 <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 <link rel="manifest" href="./manifest.json" />
-<title>日文單字複習庫｜JLPT N3・N2 行動學習中心</title>
+<title>日文單字複習庫｜600 詞・30 天漸進學習中心</title>
 <style>
 :root {
   --bg: #f6f3ec;
@@ -22,7 +22,6 @@
   --green: #387654;
   --green-bg: #edf6f0;
   --red: #b5483a;
-  --red-bg: #fdf1ef;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body {
@@ -38,9 +37,9 @@ body {
   color: #fffdf9;
   border: 2px solid #3c291a;
   border-radius: 22px;
-  padding: 26px 22px;
+  padding: 24px 20px;
   box-shadow: 0 5px 0 #3c291a;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   text-align: center;
 }
 .pill {
@@ -54,26 +53,36 @@ body {
   border: 1.5px solid #3c291a;
   margin-bottom: 10px;
 }
-h1 { margin: 0 0 8px; font-size: clamp(22px, 4.8vw, 31px); font-weight: 900; letter-spacing: 0.03em; }
-.hero p { margin: 0; font-size: 14px; color: #f8efe4; line-height: 1.65; }
+h1 { margin: 0 0 8px; font-size: clamp(22px, 4.8vw, 30px); font-weight: 900; letter-spacing: 0.03em; }
+.hero p { margin: 0; font-size: 13.5px; color: #f8efe4; line-height: 1.65; }
+.overall-bar-wrap {
+  max-width: 460px;
+  margin: 14px auto 0;
+  background: rgba(255,255,255,0.16);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+.overall-row { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
+.overall-track { height: 9px; background: rgba(255,255,255,0.28); border-radius: 999px; overflow: hidden; }
+.overall-fill { height: 100%; background: #fde68a; border-radius: 999px; width: 0%; transition: width 0.3s ease; }
+
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 16px;
-  margin-bottom: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 15px;
+  margin-bottom: 18px;
 }
 .card {
   background: var(--card);
   border: 2px solid #3c291a;
   border-radius: 20px;
-  padding: 20px;
+  padding: 19px;
   box-shadow: 0 4px 0 #3c291a;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
   text-decoration: none;
   color: inherit;
-  touch-action: manipulation;
   transition: transform 0.12s ease;
 }
 .card:active { transform: translateY(2px); }
@@ -85,13 +94,13 @@ h1 { margin: 0 0 8px; font-size: clamp(22px, 4.8vw, 31px); font-weight: 900; let
 }
 .badge.green { background: var(--green); color: #fff; border-color: #214a34; }
 .meta-num { font-weight: 800; font-size: 12.5px; color: var(--accent); }
-.card h2 { margin: 0; font-size: 20px; font-weight: 900; color: #2e2924; }
-.card ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; color: #4a4239; font-weight: 500; }
+.card h2 { margin: 0; font-size: 19.5px; font-weight: 900; color: #2e2924; }
+.card ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.68; color: #4a4239; font-weight: 500; }
 .cta {
   margin-top: auto;
   display: block;
   text-align: center;
-  padding: 13px 18px;
+  padding: 12px 16px;
   border-radius: 999px;
   border: 2px solid #3c291a;
   font-weight: 800;
@@ -101,15 +110,53 @@ h1 { margin: 0 0 8px; font-size: clamp(22px, 4.8vw, 31px); font-weight: 900; let
   color: #2e2924;
 }
 .cta.green { background: var(--green); color: #fffdf9; border-color: #214a34; box-shadow: 0 3px 0 #214a34; }
+
 .sub-box {
   background: var(--card);
   border: 2px solid #3c291a;
   border-radius: 18px;
-  padding: 18px 20px;
+  padding: 18px 18px;
   box-shadow: 0 4px 0 #3c291a;
   margin-bottom: 16px;
 }
 .sub-box h3 { margin: 0 0 12px; font-size: 16px; font-weight: 900; color: #2e2924; }
+.stage-block { margin-bottom: 14px; }
+.stage-block:last-child { margin-bottom: 0; }
+.stage-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-dark);
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.day-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+}
+.day-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 6px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border);
+  background: var(--sub);
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 800;
+  font-size: 13px;
+  transition: transform 0.1s ease, border-color 0.12s ease;
+}
+.day-btn:active { transform: scale(0.96); }
+.day-btn small { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+.day-btn.partial { background: #fff3d6; border-color: #c99c58; }
+.day-btn.done { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+.day-btn.done small { color: var(--green); }
+
 .article-list { display: flex; flex-direction: column; gap: 10px; }
 .article-item {
   display: flex;
@@ -122,9 +169,7 @@ h1 { margin: 0 0 8px; font-size: clamp(22px, 4.8vw, 31px); font-weight: 900; let
   background: var(--sub);
   text-decoration: none;
   color: var(--text);
-  transition: border-color 0.12s ease;
 }
-.article-item:hover { border-color: var(--accent); }
 .art-date {
   font-size: 12px; font-weight: 800; color: var(--accent);
   background: var(--card); border: 1px solid var(--border);
@@ -133,56 +178,65 @@ h1 { margin: 0 0 8px; font-size: clamp(22px, 4.8vw, 31px); font-weight: 900; let
 .art-title { flex: 1; font-size: 14px; font-weight: 700; line-height: 1.45; }
 .art-arrow { font-size: 13px; font-weight: 800; color: var(--accent-dark); white-space: nowrap; }
 .tips { font-size: 13.5px; color: #4a4239; line-height: 1.75; font-weight: 500; margin: 0; padding-left: 18px; }
-.footer-note {
-  text-align: center;
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 14px;
-}
+.footer-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 14px; }
 @media (max-width: 520px) {
   .article-item { flex-wrap: wrap; }
   .art-arrow { margin-left: auto; }
+  .day-grid { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .day-btn { font-size: 12px; padding: 8px 3px; }
 }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hero">
-    <div class="pill">JLPT N3・N2・商用敬語｜手機 / iPad / 電腦隨時開讀</div>
+    <div class="pill">JLPT N3・N2・商用敬語｜600 核心常用詞・30 天漸進制霸</div>
     <h1>📖 日文單字複習庫・雲端學習中心</h1>
-    <p>支援 4G / 5G / Wi-Fi 隨點即開・內建日語真人發音・點例句任意字詞看讀音與助詞解析・學習進度自動存於本機瀏覽器並支援匯出備份</p>
+    <p>外掛按需語音秒開架構・點例句任意字看假名與「助詞為什麼這樣用」解析・每日 20 詞＋閃卡＋SRS 間隔複習</p>
+    <div class="overall-bar-wrap">
+      <div class="overall-row">
+        <span>🏆 總累積已學會</span>
+        <span id="overallText">0 / 600 詞 (0%)</span>
+      </div>
+      <div class="overall-track"><div class="overall-fill" id="overallFill"></div></div>
+    </div>
   </div>
 
   <div class="grid">
-    <a class="card" href="./vocab.html">
+    <a class="card daily" id="continueCard" href="./vocab.html?day=Day01">
       <div class="tag-row">
-        <span class="badge">📚 全功能主力複習庫</span>
-        <span class="meta-num">共 44 詞・5 大分類</span>
+        <span class="badge green">🔥 每日 15 分鐘打卡</span>
+        <span class="meta-num" id="continueMeta">Day 01・20 詞</span>
       </div>
-      <h2>日文單字複習庫（完整總庫）</h2>
+      <h2 id="continueTitle">繼續今日進度：Day 01</h2>
       <ul>
-        <li>涵蓋分類：N2高頻・N3每日20詞-Day01・N3高頻・NHK新聞精選・商用敬語</li>
-        <li>點例句任何詞看假名／意思，點<b>有底線的助詞</b>解析為什麼這樣用</li>
-        <li>六大模式：總覽・單字庫・今晚複習・閃卡・漸進 SRS・<b>✨ 助詞填空測驗</b></li>
-        <li>支援一鍵匯出／匯入 JSON 學習進度，手機電腦無縫接力</li>
+        <li>每天精準 <b>20 個常用詞</b>，名詞／動詞／形容副詞均衡搭配</li>
+        <li>內建「<b>⚡ 刷本日閃卡</b>」與「<b>✨ 測本日助詞</b>」，當日背完當日驗收</li>
+        <li>點擊字卡「✓ 已學會」自動同步下方 30 天打卡燈號</li>
+        <li>答錯與標記「! 需複習」的字會自動集中到「今晚複習」</li>
       </ul>
-      <div class="cta">進入完整單字複習庫 →</div>
+      <div class="cta green" id="continueCta">開始今日 20 詞練習 →</div>
     </a>
 
-    <a class="card daily" href="./daily/day01.html">
+    <a class="card" href="./vocab.html?day=">
       <div class="tag-row">
-        <span class="badge green">⚡ 通勤輕量・秒開速背</span>
-        <span class="meta-num">Day 01・1.13 MB</span>
+        <span class="badge">📚 全庫自由查詞與總測驗</span>
+        <span class="meta-num">共 600 詞・15 大分類</span>
       </div>
-      <h2>📅 每日 20 詞精選包</h2>
+      <h2>日文單字複習庫（全 600 詞）</h2>
       <ul>
-        <li>最新一回：<b>2026-12-13</b> N3 高頻核心 20 詞</li>
-        <li>單檔輕量化設計，手機 4G / 5G 幾乎瞬間開啟</li>
-        <li>同樣內建 <b>NanamiNeural 真人發音</b>與逐詞助詞解析</li>
-        <li>適合捷運通勤、睡前 10 分鐘快速刷完今日進度</li>
+        <li>完整涵蓋：N3 核心 300 詞 ＋ N2 必考 220 詞 ＋ 商用敬語與職場 80 詞</li>
+        <li>秒速全文搜尋漢字／假名／中文意思，隨時當行動辭典用</li>
+        <li>支援全庫隨機 <b>✨ 助詞填空專項測驗</b> 與 <b>SRS 間隔記憶排程</b></li>
+        <li>內建一鍵匯出／匯入 JSON 進度備份，手機電腦無縫銜接</li>
       </ul>
-      <div class="cta green">開始今日 20 詞速背 →</div>
+      <div class="cta">瀏覽全部 600 詞總庫 →</div>
     </a>
+  </div>
+
+  <div class="sub-box">
+    <h3>📅 30 天漸進打卡表（每天 20 詞，由淺入深・點任一天立刻開背）</h3>
+    <div id="stagesContainer"></div>
   </div>
 
   <div class="sub-box">
@@ -209,7 +263,69 @@ h1 { margin: 0 0 8px; font-size: clamp(22px, 4.8vw, 31px); font-weight: 900; let
     </ol>
   </div>
 
-  <div class="footer-note">最後同步更新：2026-12-13 14:28（最新單字日期：2026-12-13）</div>
+  <div class="footer-note">最後同步更新：2026-12-13 22:41（收錄 600 詞・共 30 天課程）</div>
 </div>
+
+<script>
+  const DAYS_META = [{"day": "Day 01", "slug": "Day01", "stage": "N3核心打底", "ids": ["n3_d01_01", "n3_d01_02", "n3_d01_03", "n3_d01_04", "n3_d01_05", "n3_d01_06", "n3_d01_07", "n3_d01_08", "n3_d01_09", "n3_d01_10", "n3_d01_11", "n3_d01_12", "n3_d01_13", "n3_d01_14", "n3_d01_15", "n3_d01_16", "n3_d01_17", "n3_d01_18", "n3_d01_19", "n3_d01_20"]}, {"day": "Day 02", "slug": "Day02", "stage": "N3核心打底", "ids": ["w005", "w006", "w007", "w008", "w009", "w010", "w011", "w024", "d02_09", "d02_10", "d02_11", "d02_12", "d02_13", "d02_14", "d02_15", "d02_16", "d02_17", "d02_18", "d02_19", "d02_20"]}, {"day": "Day 03", "slug": "Day03", "stage": "N3核心打底", "ids": ["d03_01", "d03_02", "d03_03", "d03_04", "d03_05", "d03_06", "d03_07", "d03_08", "d03_09", "d03_10", "d03_11", "d03_12", "d03_13", "d03_14", "d03_15", "d03_16", "d03_17", "d03_18", "d03_19", "d03_20"]}, {"day": "Day 04", "slug": "Day04", "stage": "N3核心打底", "ids": ["d04_01", "d04_02", "d04_03", "d04_04", "d04_05", "d04_06", "d04_07", "d04_08", "d04_09", "d04_10", "d04_11", "d04_12", "d04_13", "d04_14", "d04_15", "d04_16", "d04_17", "d04_18", "d04_19", "d04_20"]}, {"day": "Day 05", "slug": "Day05", "stage": "N3核心打底", "ids": ["d05_01", "d05_02", "d05_03", "d05_04", "d05_05", "d05_06", "d05_07", "d05_08", "d05_09", "d05_10", "d05_11", "d05_12", "d05_13", "d05_14", "d05_15", "d05_16", "d05_17", "d05_18", "d05_19", "d05_20"]}, {"day": "Day 06", "slug": "Day06", "stage": "N3核心打底", "ids": ["d06_01", "d06_02", "d06_03", "d06_04", "d06_05", "d06_06", "d06_07", "d06_08", "d06_09", "d06_10", "d06_11", "d06_12", "d06_13", "d06_14", "d06_15", "d06_16", "d06_17", "d06_18", "d06_19", "d06_20"]}, {"day": "Day 07", "slug": "Day07", "stage": "N3核心打底", "ids": ["d07_01", "d07_02", "d07_03", "d07_04", "d07_05", "d07_06", "d07_07", "d07_08", "d07_09", "d07_10", "d07_11", "d07_12", "d07_13", "d07_14", "d07_15", "d07_16", "d07_17", "d07_18", "d07_19", "d07_20"]}, {"day": "Day 08", "slug": "Day08", "stage": "N3核心打底", "ids": ["d08_01", "d08_02", "d08_03", "d08_04", "d08_05", "d08_06", "d08_07", "d08_08", "d08_09", "d08_10", "d08_11", "d08_12", "d08_13", "d08_14", "d08_15", "d08_16", "d08_17", "d08_18", "d08_19", "d08_20"]}, {"day": "Day 09", "slug": "Day09", "stage": "N3核心打底", "ids": ["d09_01", "d09_02", "d09_03", "d09_04", "d09_05", "d09_06", "d09_07", "d09_08", "d09_09", "d09_10", "d09_11", "d09_12", "d09_13", "d09_14", "d09_15", "d09_16", "d09_17", "d09_18", "d09_19", "d09_20"]}, {"day": "Day 10", "slug": "Day10", "stage": "N3核心打底", "ids": ["d10_01", "d10_02", "d10_03", "d10_04", "d10_05", "d10_06", "d10_07", "d10_08", "d10_09", "d10_10", "d10_11", "d10_12", "d10_13", "d10_14", "d10_15", "d10_16", "d10_17", "d10_18", "d10_19", "d10_20"]}, {"day": "Day 11", "slug": "Day11", "stage": "N3核心打底", "ids": ["d11_01", "d11_02", "d11_03", "d11_04", "d11_05", "d11_06", "d11_07", "d11_08", "d11_09", "d11_10", "d11_11", "d11_12", "d11_13", "d11_14", "d11_15", "d11_16", "d11_17", "d11_18", "d11_19", "d11_20"]}, {"day": "Day 12", "slug": "Day12", "stage": "N3核心打底", "ids": ["d12_01", "d12_02", "d12_03", "d12_04", "d12_05", "d12_06", "d12_07", "d12_08", "d12_09", "d12_10", "d12_11", "d12_12", "d12_13", "d12_14", "d12_15", "d12_16", "d12_17", "d12_18", "d12_19", "d12_20"]}, {"day": "Day 13", "slug": "Day13", "stage": "N3核心打底", "ids": ["d13_01", "d13_02", "d13_03", "d13_04", "d13_05", "d13_06", "d13_07", "d13_08", "d13_09", "d13_10", "d13_11", "d13_12", "d13_13", "d13_14", "d13_15", "d13_16", "d13_17", "d13_18", "d13_19", "d13_20"]}, {"day": "Day 14", "slug": "Day14", "stage": "N3核心打底", "ids": ["d14_01", "d14_02", "d14_03", "d14_04", "d14_05", "d14_06", "d14_07", "d14_08", "d14_09", "d14_10", "d14_11", "d14_12", "d14_13", "d14_14", "d14_15", "d14_16", "d14_17", "d14_18", "d14_19", "d14_20"]}, {"day": "Day 15", "slug": "Day15", "stage": "N3核心打底", "ids": ["d15_01", "d15_02", "d15_03", "d15_04", "d15_05", "d15_06", "d15_07", "d15_08", "d15_09", "d15_10", "d15_11", "d15_12", "d15_13", "d15_14", "d15_15", "d15_16", "d15_17", "d15_18", "d15_19", "d15_20"]}, {"day": "Day 16", "slug": "Day16", "stage": "N2進階必考", "ids": ["w012", "w013", "w014", "w015", "w016", "w017", "w018", "w019", "w020", "w021", "w022", "w023", "d16_13", "d16_14", "d16_15", "d16_16", "d16_17", "d16_18", "d16_19", "d16_20"]}, {"day": "Day 17", "slug": "Day17", "stage": "N2進階必考", "ids": ["d17_01", "d17_02", "d17_03", "d17_04", "d17_05", "d17_06", "d17_07", "d17_08", "d17_09", "d17_10", "d17_11", "d17_12", "d17_13", "d17_14", "d17_15", "d17_16", "d17_17", "d17_18", "d17_19", "d17_20"]}, {"day": "Day 18", "slug": "Day18", "stage": "N2進階必考", "ids": ["d18_01", "d18_02", "d18_03", "d18_04", "d18_05", "d18_06", "d18_07", "d18_08", "d18_09", "d18_10", "d18_11", "d18_12", "d18_13", "d18_14", "d18_15", "d18_16", "d18_17", "d18_18", "d18_19", "d18_20"]}, {"day": "Day 19", "slug": "Day19", "stage": "N2進階必考", "ids": ["d19_01", "d19_02", "d19_03", "d19_04", "d19_05", "d19_06", "d19_07", "d19_08", "d19_09", "d19_10", "d19_11", "d19_12", "d19_13", "d19_14", "d19_15", "d19_16", "d19_17", "d19_18", "d19_19", "d19_20"]}, {"day": "Day 20", "slug": "Day20", "stage": "N2進階必考", "ids": ["d20_01", "d20_02", "d20_03", "d20_04", "d20_05", "d20_06", "d20_07", "d20_08", "d20_09", "d20_10", "d20_11", "d20_12", "d20_13", "d20_14", "d20_15", "d20_16", "d20_17", "d20_18", "d20_19", "d20_20"]}, {"day": "Day 21", "slug": "Day21", "stage": "N2進階必考", "ids": ["d21_01", "d21_02", "d21_03", "d21_04", "d21_05", "d21_06", "d21_07", "d21_08", "d21_09", "d21_10", "d21_11", "d21_12", "d21_13", "d21_14", "d21_15", "d21_16", "d21_17", "d21_18", "d21_19", "d21_20"]}, {"day": "Day 22", "slug": "Day22", "stage": "N2進階必考", "ids": ["d22_01", "d22_02", "d22_03", "d22_04", "d22_05", "d22_06", "d22_07", "d22_08", "d22_09", "d22_10", "d22_11", "d22_12", "d22_13", "d22_14", "d22_15", "d22_16", "d22_17", "d22_18", "d22_19", "d22_20"]}, {"day": "Day 23", "slug": "Day23", "stage": "N2進階必考", "ids": ["d23_01", "d23_02", "d23_03", "d23_04", "d23_05", "d23_06", "d23_07", "d23_08", "d23_09", "d23_10", "d23_11", "d23_12", "d23_13", "d23_14", "d23_15", "d23_16", "d23_17", "d23_18", "d23_19", "d23_20"]}, {"day": "Day 24", "slug": "Day24", "stage": "N2進階必考", "ids": ["d24_01", "d24_02", "d24_03", "d24_04", "d24_05", "d24_06", "d24_07", "d24_08", "d24_09", "d24_10", "d24_11", "d24_12", "d24_13", "d24_14", "d24_15", "d24_16", "d24_17", "d24_18", "d24_19", "d24_20"]}, {"day": "Day 25", "slug": "Day25", "stage": "N2進階必考", "ids": ["d25_01", "d25_02", "d25_03", "d25_04", "d25_05", "d25_06", "d25_07", "d25_08", "d25_09", "d25_10", "d25_11", "d25_12", "d25_13", "d25_14", "d25_15", "d25_16", "d25_17", "d25_18", "d25_19", "d25_20"]}, {"day": "Day 26", "slug": "Day26", "stage": "N2進階必考", "ids": ["d26_01", "d26_02", "d26_03", "d26_04", "d26_05", "d26_06", "d26_07", "d26_08", "d26_09", "d26_10", "d26_11", "d26_12", "d26_13", "d26_14", "d26_15", "d26_16", "d26_17", "d26_18", "d26_19", "d26_20"]}, {"day": "Day 27", "slug": "Day27", "stage": "商用敬語實戰", "ids": ["w001", "w002", "w003", "w004", "d27_05", "d27_06", "d27_07", "d27_08", "d27_09", "d27_10", "d27_11", "d27_12", "d27_13", "d27_14", "d27_15", "d27_16", "d27_17", "d27_18", "d27_19", "d27_20"]}, {"day": "Day 28", "slug": "Day28", "stage": "商用敬語實戰", "ids": ["d28_01", "d28_02", "d28_03", "d28_04", "d28_05", "d28_06", "d28_07", "d28_08", "d28_09", "d28_10", "d28_11", "d28_12", "d28_13", "d28_14", "d28_15", "d28_16", "d28_17", "d28_18", "d28_19", "d28_20"]}, {"day": "Day 29", "slug": "Day29", "stage": "商用敬語實戰", "ids": ["d29_01", "d29_02", "d29_03", "d29_04", "d29_05", "d29_06", "d29_07", "d29_08", "d29_09", "d29_10", "d29_11", "d29_12", "d29_13", "d29_14", "d29_15", "d29_16", "d29_17", "d29_18", "d29_19", "d29_20"]}, {"day": "Day 30", "slug": "Day30", "stage": "商用敬語實戰", "ids": ["d30_01", "d30_02", "d30_03", "d30_04", "d30_05", "d30_06", "d30_07", "d30_08", "d30_09", "d30_10", "d30_11", "d30_12", "d30_13", "d30_14", "d30_15", "d30_16", "d30_17", "d30_18", "d30_19", "d30_20"]}];
+  const TOTAL_WORDS = 600;
+  const STORE_KEY = "muse_jp_vocab_progress_v1";
+  let prog = {};
+  try { prog = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch (e) { prog = {}; }
+
+  let totalLearned = 0;
+  let nextDayObj = null;
+
+  const stageOrder = ["N3核心打底", "N2進階必考", "商用敬語實戰"];
+  const stageLabels = {
+    "N3核心打底": "🌱 第 1 階段：JLPT N3 核心與日常高頻（Day 01～15・300 詞）",
+    "N2進階必考": "🚀 第 2 階段：JLPT N2 必考與新聞社論（Day 16～26・220 詞）",
+    "商用敬語實戰": "💼 第 3 階段：商用敬語與職場溝通（Day 27～30・80 詞）",
+  };
+  const byStage = {};
+  DAYS_META.forEach(d => {
+    const ok = d.ids.filter(id => prog[id] && prog[id].status === "learned").length;
+    totalLearned += ok;
+    d.ok = ok;
+    if (!nextDayObj && ok < d.ids.length) nextDayObj = d;
+    if (!byStage[d.stage]) byStage[d.stage] = [];
+    byStage[d.stage].push(d);
+  });
+
+  const pct = TOTAL_WORDS ? Math.round(totalLearned / TOTAL_WORDS * 100) : 0;
+  document.getElementById("overallText").textContent = `${totalLearned} / ${TOTAL_WORDS} 詞 (${pct}%)`;
+  document.getElementById("overallFill").style.width = pct + "%";
+
+  const targetDay = nextDayObj || DAYS_META[0];
+  if (targetDay) {
+    document.getElementById("continueCard").href = `./vocab.html?day=${targetDay.slug}`;
+    document.getElementById("continueMeta").textContent = `${targetDay.day}・已學會 ${targetDay.ok}/${targetDay.ids.length}`;
+    document.getElementById("continueTitle").textContent = nextDayObj
+      ? `繼續今日進度：${targetDay.day}（${targetDay.stage}）`
+      : `🏆 恭喜完賽全部 30 天！從 Day 01 重溫`;
+    document.getElementById("continueCta").textContent = `進入 ${targetDay.day} 開始練習 →`;
+  }
+
+  const container = document.getElementById("stagesContainer");
+  const stagesToRender = [...new Set([...stageOrder, ...Object.keys(byStage)])].filter(s => byStage[s] && byStage[s].length);
+  container.innerHTML = stagesToRender.map(st => {
+    const days = byStage[st];
+    const stWords = days.reduce((a, d) => a + d.ids.length, 0);
+    const stOk = days.reduce((a, d) => a + d.ok, 0);
+    const btns = days.map(d => {
+      const cls = d.ok === d.ids.length && d.ids.length > 0 ? "done" : (d.ok > 0 ? "partial" : "");
+      const mark = cls === "done" ? "✓ " : "";
+      return `<a class="day-btn ${cls}" href="./vocab.html?day=${d.slug}">${mark}${d.day}<small>${d.ok}/${d.ids.length}</small></a>`;
+    }).join("");
+    return `
+      <div class="stage-block">
+        <div class="stage-title">
+          <span>${stageLabels[st] || st}</span>
+          <span>${stOk} / ${stWords}</span>
+        </div>
+        <div class="day-grid">${btns}</div>
+      </div>`;
+  }).join("");
+</script>
 </body>
 </html>
