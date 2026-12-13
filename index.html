@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="日文單字庫" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<link rel="manifest" href="./manifest.json" />
+<title>日文單字複習庫｜JLPT N3・N2 行動學習中心</title>
+<style>
+:root {
+  --bg: #f6f3ec;
+  --card: #fffdf9;
+  --sub: #f2ede3;
+  --text: #2e2924;
+  --muted: #6e6459;
+  --border: #dfd6c7;
+  --accent: #8c6239;
+  --accent-dark: #5c3d20;
+  --green: #387654;
+  --green-bg: #edf6f0;
+  --red: #b5483a;
+  --red-bg: #fdf1ef;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: max(20px, env(safe-area-inset-top)) 16px max(42px, env(safe-area-inset-bottom));
+}
+.wrap { max-width: 920px; margin: 0 auto; }
+.hero {
+  background: linear-gradient(135deg, #4b3523 0%, #8c6239 58%, #b56c47 100%);
+  color: #fffdf9;
+  border: 2px solid #3c291a;
+  border-radius: 22px;
+  padding: 26px 22px;
+  box-shadow: 0 5px 0 #3c291a;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.pill {
+  display: inline-block;
+  background: #fde68a;
+  color: #3c291a;
+  font-weight: 800;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #3c291a;
+  margin-bottom: 10px;
+}
+h1 { margin: 0 0 8px; font-size: clamp(22px, 4.8vw, 31px); font-weight: 900; letter-spacing: 0.03em; }
+.hero p { margin: 0; font-size: 14px; color: #f8efe4; line-height: 1.65; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.card {
+  background: var(--card);
+  border: 2px solid #3c291a;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 4px 0 #3c291a;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  touch-action: manipulation;
+  transition: transform 0.12s ease;
+}
+.card:active { transform: translateY(2px); }
+.card.daily { background: linear-gradient(180deg, #fffdf9 0%, #f2f8f3 100%); }
+.tag-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.badge {
+  font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+  border: 1.5px solid #3c291a; background: #fff3d6; color: #5c3d20;
+}
+.badge.green { background: var(--green); color: #fff; border-color: #214a34; }
+.meta-num { font-weight: 800; font-size: 12.5px; color: var(--accent); }
+.card h2 { margin: 0; font-size: 20px; font-weight: 900; color: #2e2924; }
+.card ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; color: #4a4239; font-weight: 500; }
+.cta {
+  margin-top: auto;
+  display: block;
+  text-align: center;
+  padding: 13px 18px;
+  border-radius: 999px;
+  border: 2px solid #3c291a;
+  font-weight: 800;
+  font-size: 15px;
+  box-shadow: 0 3px 0 #3c291a;
+  background: #f6d58e;
+  color: #2e2924;
+}
+.cta.green { background: var(--green); color: #fffdf9; border-color: #214a34; box-shadow: 0 3px 0 #214a34; }
+.sub-box {
+  background: var(--card);
+  border: 2px solid #3c291a;
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 0 #3c291a;
+  margin-bottom: 16px;
+}
+.sub-box h3 { margin: 0 0 12px; font-size: 16px; font-weight: 900; color: #2e2924; }
+.article-list { display: flex; flex-direction: column; gap: 10px; }
+.article-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--sub);
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.12s ease;
+}
+.article-item:hover { border-color: var(--accent); }
+.art-date {
+  font-size: 12px; font-weight: 800; color: var(--accent);
+  background: var(--card); border: 1px solid var(--border);
+  padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+}
+.art-title { flex: 1; font-size: 14px; font-weight: 700; line-height: 1.45; }
+.art-arrow { font-size: 13px; font-weight: 800; color: var(--accent-dark); white-space: nowrap; }
+.tips { font-size: 13.5px; color: #4a4239; line-height: 1.75; font-weight: 500; margin: 0; padding-left: 18px; }
+.footer-note {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+@media (max-width: 520px) {
+  .article-item { flex-wrap: wrap; }
+  .art-arrow { margin-left: auto; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="pill">JLPT N3・N2・商用敬語｜手機 / iPad / 電腦隨時開讀</div>
+    <h1>📖 日文單字複習庫・雲端學習中心</h1>
+    <p>支援 4G / 5G / Wi-Fi 隨點即開・內建日語真人發音・點例句任意字詞看讀音與助詞解析・學習進度自動存於本機瀏覽器並支援匯出備份</p>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="./vocab.html">
+      <div class="tag-row">
+        <span class="badge">📚 全功能主力複習庫</span>
+        <span class="meta-num">共 44 詞・5 大分類</span>
+      </div>
+      <h2>日文單字複習庫（完整總庫）</h2>
+      <ul>
+        <li>涵蓋分類：N2高頻・N3每日20詞-Day01・N3高頻・NHK新聞精選・商用敬語</li>
+        <li>點例句任何詞看假名／意思，點<b>有底線的助詞</b>解析為什麼這樣用</li>
+        <li>六大模式：總覽・單字庫・今晚複習・閃卡・漸進 SRS・<b>✨ 助詞填空測驗</b></li>
+        <li>支援一鍵匯出／匯入 JSON 學習進度，手機電腦無縫接力</li>
+      </ul>
+      <div class="cta">進入完整單字複習庫 →</div>
+    </a>
+
+    <a class="card daily" href="./daily/day01.html">
+      <div class="tag-row">
+        <span class="badge green">⚡ 通勤輕量・秒開速背</span>
+        <span class="meta-num">Day 01・1.13 MB</span>
+      </div>
+      <h2>📅 每日 20 詞精選包</h2>
+      <ul>
+        <li>最新一回：<b>2026-12-13</b> N3 高頻核心 20 詞</li>
+        <li>單檔輕量化設計，手機 4G / 5G 幾乎瞬間開啟</li>
+        <li>同樣內建 <b>NanamiNeural 真人發音</b>與逐詞助詞解析</li>
+        <li>適合捷運通勤、睡前 10 分鐘快速刷完今日進度</li>
+      </ul>
+      <div class="cta green">開始今日 20 詞速背 →</div>
+    </a>
+  </div>
+
+  <div class="sub-box">
+    <h3>📰 每日 NHK 風格主題精讀短文（點任意字跳播・變速跟讀）</h3>
+    <div class="article-list">
+      <a class="article-item" href="./nhk/2026-12-13.html">
+        <div class="art-date">2026-12-13</div>
+        <div class="art-title">コンビニの食品ロス削減とユニークな工夫</div>
+        <div class="art-arrow">🎧 精讀 →</div>
+      </a>
+      <a class="article-item" href="./nhk/2026-12-12.html">
+        <div class="art-date">2026-12-12</div>
+        <div class="art-title">観光地の混雑と人手不足をAIで解決</div>
+        <div class="art-arrow">🎧 精讀 →</div>
+      </a>
+    </div>
+  </div>
+  <div class="sub-box">
+    <h3>📱 怎麼把這個網站變成 iPhone / iPad 桌面 App？（只需 5 秒！）</h3>
+    <ol class="tips">
+      <li>請用 iPhone 或 iPad 的 <b>Safari 瀏覽器</b>開啟這個網址。</li>
+      <li>點擊 Safari 下方（或上方）的 <b>「分享」圖示（方框＋向上箭頭 ⬆️）</b>。</li>
+      <li>往下滑點選 <b>「加入主畫面」</b> → 按「新增」，桌面立刻出現「<b>日文單字庫</b>」專屬圖示，出門隨時一點就開背！</li>
+    </ol>
+  </div>
+
+  <div class="footer-note">最後同步更新：2026-12-13 14:28（最新單字日期：2026-12-13）</div>
+</div>
+</body>
+</html>
